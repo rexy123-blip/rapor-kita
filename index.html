@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f0e9">
+  <title>Rayden & Aulia — Our Little Love Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Rayden dan Aulia"><span class="brand-heart">♥</span> R<span class="amp">&</span>A</a>
+    <span class="top-note">A little space for two hearts</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="hero">
+      <div class="eyebrow"><span></span> OUR LITTLE LOVE TEST <span></span></div>
+      <h1>Two hearts,<br><em>one story.</em></h1>
+      <p class="hero-copy">Bandingkan pandangan kalian tentang kepercayaan, pertemanan, keuangan, keluarga, karier, dan kehidupan bersama melalui 40 pernyataan.</p>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="heart-main">♥</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startBtn">Mulai tes <span>↗</span></button>
+        <button class="btn btn-secondary" id="joinBtn">Aku punya kode</button>
+      </div>
+      <p class="tiny-note">Gratis · 40 pertanyaan · Rapor berdua</p>
+    </section>
+
+    <section class="panel hidden" id="setupPanel">
+      <button class="back-link" data-back>← Kembali</button>
+      <div class="section-kicker">LANGKAH PERTAMA</div>
+      <h2 id="setupTitle">Siapa yang mulai duluan?</h2>
+      <p class="muted" id="setupDesc">Orang pertama mengisi tes dan akan mendapatkan kode untuk dibagikan ke pasangannya.</p>
+      <label class="field-label" for="personName">Nama panggilan</label>
+      <input id="personName" class="text-input" maxlength="30" placeholder="Contoh: Aulia" autocomplete="given-name">
+      <button class="btn btn-primary full" id="continueBtn">Lanjut mengisi <span>→</span></button>
+      <p class="error" id="setupError"></p>
+    </section>
+
+    <section class="panel hidden" id="quizPanel">
+      <div class="quiz-top"><span class="section-kicker">YOUR LITTLE QUESTIONS</span><span class="counter" id="counter">01 / 40</span></div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="dimension" id="dimension">Komunikasi</div>
+      <h2 class="question" id="questionText"></h2>
+      <p class="muted">Pilih sikapmu terhadap pernyataan ini. Tidak ada jawaban benar atau salah.</p>
+      <div class="answers" id="answerOptions">
+        <button class="answer" data-value="1"><span class="answer-dot"></span><span>Tidak Setuju</span></button>
+        <button class="answer" data-value="2"><span class="answer-dot"></span><span>Belum Memutuskan</span></button>
+        <button class="answer" data-value="3"><span class="answer-dot"></span><span>Setuju</span></button>
+      </div>
+      <div class="quiz-nav"><button class="back-link" id="prevBtn">← Sebelumnya</button><button class="btn btn-primary" id="nextBtn" disabled>Berikutnya →</button></div>
+      <p class="error" id="quizError"></p>
+    </section>
+
+    <section class="panel hidden center-panel" id="codePanel">
+      <div class="success-icon">♥</div>
+      <div class="section-kicker">ONE HALF IS READY</div>
+      <h2>Bagianmu selesai,<br><em id="doneName">teman.</em></h2>
+      <p class="muted">Bagikan kode ini kepada pasanganmu. Setelah dia menyelesaikan 40 pertanyaan, rapor kalian akan terbuka.</p>
+      <div class="code-box"><span id="inviteCode">--------</span><button id="copyCode" aria-label="Salin kode">Salin</button></div>
+      <button class="btn btn-primary full" id="checkResultBtn">Cek apakah pasangan sudah selesai</button>
+      <button class="back-link" id="homeBtn">Kembali ke beranda</button>
+      <p class="error" id="codeError"></p>
+    </section>
+
+    <section class="panel hidden" id="joinPanel">
+      <button class="back-link" data-back>← Kembali</button>
+      <div class="section-kicker">JOIN YOUR PERSON</div>
+      <h2>Masukkan kode<br><em>undangan.</em></h2>
+      <p class="muted">Masukkan kode yang diberikan oleh orang pertama.</p>
+      <label class="field-label" for="inviteInput">Kode undangan</label>
+      <input id="inviteInput" class="text-input code-input" maxlength="8" placeholder="CONTOH: A7K9P2QX" autocomplete="off">
+      <label class="field-label" for="joinName">Nama panggilanmu</label>
+      <input id="joinName" class="text-input" maxlength="30" placeholder="Contoh: Rayden">
+      <button class="btn btn-primary full" id="joinContinueBtn">Mulai tes <span>→</span></button>
+      <p class="error" id="joinError"></p>
+    </section>
+
+    <section class="panel hidden center-panel" id="waitingPanel">
+      <div class="success-icon">♡</div><div class="section-kicker">ALMOST THERE</div>
+      <h2>Menunggu satu<br><em>hati lagi.</em></h2>
+      <p class="muted">Jawabanmu sudah tersimpan. Rapor akan tersedia setelah pasanganmu menyelesaikan tes.</p>
+      <div class="code-box"><span id="waitingCode"></span><button id="copyWaiting">Salin</button></div>
+      <button class="btn btn-primary full" id="waitingCheck">Periksa rapor</button>
+      <button class="back-link" id="waitingHome">Kembali ke beranda</button>
+      <p class="error" id="waitingError"></p>
+    </section>
+
+    <section class="panel hidden" id="resultPanel">
+      <div class="result-heading">
+        <div class="section-kicker">YOUR CONNECTION REPORT</div>
+        <h2>Made of two,<br><em>meant to understand.</em></h2>
+        <p class="muted" id="coupleNames"></p>
+      </div>
+      <div class="score-card">
+        <div class="score-label">LOVE COMPATIBILITY</div>
+        <div class="score-number"><span id="scoreNumber">0</span><small>%</small></div>
+        <p id="scoreMessage">Setiap hubungan punya cerita unik.</p>
+        <div class="score-heart">♥</div>
+      </div>
+      <h3 class="report-title">Enam sisi hubungan kalian</h3>
+      <div id="dimensionScores" class="dimension-scores"></div>
+      <div class="reflection"><span>♡</span><div><strong>Catatan kecil untuk kalian</strong><p id="reflectionText"></p></div></div>
+      <p class="disclaimer">Hasil ini adalah permainan refleksi berdasarkan kemiripan jawaban, bukan ukuran ilmiah atau penentu masa depan hubungan.</p>
+      <div class="result-actions"><button class="btn btn-primary" id="printBtn">Simpan / cetak rapor</button><button class="btn btn-secondary" id="resultHome">Kembali ke beranda</button></div>
+    </section>
+
+    <footer>MADE WITH <span>♥</span> FOR TWO · RAYDEN & AULIA</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
