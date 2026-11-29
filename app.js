@@ -31,7 +31,7 @@
     $("nextBtn").disabled = false;
   }));
   $("startBtn").onclick = () => { mode="create"; $("setupTitle").textContent="Siapa yang mulai duluan?"; $("setupDesc").textContent="Orang pertama mengisi tes dan akan mendapatkan kode untuk dibagikan ke pasangannya."; $("personName").value=""; err("setupError",""); show("setupPanel"); };
-  $("joinBtn").onclick = () => { $("inviteInput").value=""; $("joinName").value=""; err("joinError",""); show("joinPanel"); };
+  $("joinBtn").onclick = () => { mode = "join"; $("inviteInput").value=""; $("joinName").value=""; err("joinError",""); show("joinPanel"); };
   document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show("hero"));
   $("continueBtn").onclick = () => {
     name=$("personName").value.trim();
